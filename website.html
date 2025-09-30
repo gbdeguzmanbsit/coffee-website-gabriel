@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Bliss</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f3ef;
+      color: #333;
+    }
+
+    header {
+      background: #3e2723;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    /* Slideshow container */
+    .slideshow-container {
+      position: relative;
+      max-width: 100%;
+      height: 500px;
+      margin: auto;
+      overflow: hidden;
+    }
+
+    /* Slides */
+    .slide {
+      display: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Text overlay */
+    .text {
+      position: absolute;
+      bottom: 50px;
+      left: 50px;
+      color: #fff;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    }
+
+    /* Fade animation */
+    .fade {
+      animation: fadeEffect 1.5s;
+    }
+
+    @keyframes fadeEffect {
+      from {opacity: .4}
+      to {opacity: 1}
+    }
+
+    /* Navigation buttons */
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 16px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 24px;
+      border-radius: 0 3px 3px 0;
+      user-select: none;
+      transition: 0.3s;
+    }
+
+    .next {
+      right: 0;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .prev:hover, .next:hover {
+      background-color: rgba(0,0,0,0.6);
+    }
+
+    /* Content section */
+    section {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    section h2 {
+      margin-bottom: 1rem;
+      color: #3e2723;
+    }
+
+    footer {
+      background: #3e2723;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>☕ kape de puta</h1>
+    <p>Your daily dose of freshness</p>
+  </header>
+
+  <!-- Slideshow -->
+  <div class="slideshow-container">
+    <div class="slide fade">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=80" alt="Coffee Beans">
+      <div class="text">Freshly Brewed Coffee</div>
+    </div>
+    <div class="slide fade">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1400&q=80" alt="Latte">
+      <div class="text">Perfect Latte Art</div>
+    </div>
+    <div class="slide fade">
+      <img src="https://images.unsplash.com/photo-1510626176961-4b57d4fbad03?auto=format&fit=crop&w=1400&q=80" alt="Cafe Atmosphere">
+      <div class="text">Relaxing Cafe Vibes</div>
+    </div>
+
+    <!-- Navigation buttons -->
+    <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+    <a class="next" onclick="changeSlide(1)">&#10095;</a>
+  </div>
+
+  <section>
+    <h2>Welcome to Kape de puta</h2>
+    <p>
+      At kape de puta, we believe coffee is more than just a drink—it’s an experience.  
+      From the aroma of freshly roasted beans to the warmth of a handcrafted latte,  
+      every cup is made to bring joy and inspiration to your day.
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Kape de puta. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+      let slides = document.getElementsByClassName("slide");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) {slideIndex = 1}    
+      slides[slideIndex-1].style.display = "block";  
+      setTimeout(showSlides, 4000); // Change image every 4 seconds
+    }
+
+    function changeSlide(n) {
+      slideIndex += n - 1;
+      showSlides();
+    }
+  </script>
+
+</body>
+</html>
